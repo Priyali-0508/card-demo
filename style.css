@@ -1,133 +1,149 @@
 * {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
 }
 
 body {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  min-height: 100vh;
-  background-color: #0f172a;
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background-color: #0b1329;
+    font-family: 'Montserrat', sans-serif;
 }
 
-/* MAIN CARD CONTAINER */
+/* Card Container */
 .card {
-  width: 430px;
-  height: 265px;
-  border-radius: 16px;
-  position: relative;
-  padding: 24px 28px;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-
-  /* Background & Shadows */
-  background-image: url('download (8).jpg'); 
-  background-size: cover;
-  background-position: center;
-  background-repeat: no-repeat;
-  color: #ffffff;
-  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
-  border: 1px solid rgba(255, 255, 255, 0.15);
+    position: relative;
+    width: 400px;
+    height: 250px;
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
+    /* Fallback gradient if floral background image isn't loaded */
+    background: linear-gradient(135deg, #e8c3c8 0%, #d896ab 50%, #e8b0b8 100%);
+    background-image: url("bg.jpg"); /* Replace with your background image path */
+    background-size: cover;
+    background-position: center;
 }
 
-/* TOP ROW */
-.Card-Top {
-  display: flex;
-  justify-content: flex-end;
-  font-size: 1.1rem;
-  font-weight: 800;
-  letter-spacing: 1.5px;
-  text-transform: uppercase;
-  color: #f6db14;
-  
-padding: 4px 8px;            /* Adds space inside the border */
-           /* Rounds the corners slightly */
-
-  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
-
-}
-Card-Top span {
-  font-size: 1.1rem;
-  font-weight: 800;
-  letter-spacing: 1.5px;
-  text-transform: uppercase;
-  color: #ffffff;
-  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
-
-  /* Border styling around text */
-  border: 1.5px solid #100e0e; 
-  padding: 4px 10px;           /* Breathing room inside the border */
-  border-radius: 6px;          /* Smooth rounded corners */
-  background: rgba(0, 0, 0, 0.2); /* Optional subtle backdrop overlay */
-}
-/* CHIP */
-.Card-Chip img {
-  width: 40px;
-  height: auto;
-  display: block;
-  border-radius: 4px;
+.card-content {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    padding: 22px 25px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    z-index: 2;
 }
 
-/* CARD NUMBER */
-.Card-Number {
-  font-family: 'Courier New', Courier, monospace;
-  font-size: 1.4rem;
-  font-weight: 700;
-  letter-spacing: 3px;
-  color: #ffffff;
-  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.6);
-  text-align: center;
+/* Bank Name Badge */
+.card-top {
+    display: flex;
+    justify-content: flex-end;
 }
 
-/* EXPIRY SECTION */
-.Card-Validy {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 2px;
+.bank-name {
+    background-color: rgba(45, 38, 58, 0.75);
+    color: #ffffff;
+    padding: 6px 16px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.2);
+}
+
+/* EMV Chip */
+.chip-graphic {
+    width: 42px;
+    height: 32px;
+    background: linear-gradient(135deg, #e0aa3e 0%, #f9d976 50%, #b8860b 100%);
+    border-radius: 6px;
+    position: relative;
+    border: 1px solid #996515;
+    margin-top: 5px;
+}
+
+.chip-graphic::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 0;
+    width: 100%;
+    height: 1px;
+    background-color: #8b5a2b;
+    transform: translateY(-50%);
+}
+
+.chip-graphic::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 50%;
+    width: 1px;
+    height: 100%;
+    background-color: #8b5a2b;
+    transform: translateX(-50%);
+}
+
+/* Card Number Styling */
+.card-number {
+    font-family: 'Share Tech Mono', monospace;
+    color: #ffffff;
+    font-size: 26px;
+    letter-spacing: 2px;
+    display: flex;
+    justify-content: space-between;
+    text-shadow: 1px 2px 3px rgba(0, 0, 0, 0.4);
+    margin-top: 10px;
+}
+
+/* Validity/Expiry Section */
+.card-validity {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
 }
 
 .validity-label {
-  font-size: 0.95 rem;
-  text-transform: uppercase;
-  letter-spacing: 1px;
-  color: #161717;
-  font-weight:bold; 
+    font-size: 8px;
+    font-weight: 800;
+    color: #1a2a40;
+    letter-spacing: 1px;
+    margin-bottom: 2px;
 }
 
 .validity-date {
-  font-family: 'Courier New', Courier, monospace;
-  font-size: 0.95rem;
-  font-weight: 600;
-  letter-spacing: 1px;
-  color: #161717;
-  font-weight: bold; 
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 16px;
+    font-weight: bold;
+    color: #1a2a40;
 }
 
-/* BOTTOM ROW */
-.Card-Bottom {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-end;
+/* Bottom Row */
+.card-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
 }
 
-.Card-Bottom h3 {
-  font-size: 1rem;
-  font-weight: 700;
-  letter-spacing: 1.5px;
-  text-transform: uppercase;
-  color: #a11717;
-  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+.card-holder {
+    color: #ffffff;
+    font-size: 15px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    text-shadow: 1px 2px 3px rgba(0, 0, 0, 0.4);
 }
 
 .brand-logo {
-  font-style: italic;
-  font-weight: 1000;
-  font-size: 1.3rem;
-  letter-spacing: 1px;
-  color: #20c5db;
+    font-size: 24px;
+    font-weight: 900;
+    font-style: italic;
+    color: #0d1b40;
+    letter-spacing: -1px;
 }
